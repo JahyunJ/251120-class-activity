@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자기소개 마인드맵</title>
+  <link rel="stylesheet" href="src/style.css">
+  <style>
+    body {
+      background: #f7faff;
+      color: #222;
+      font-family: 'Segoe UI', 'Pretendard', Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .mindmap-container {
+      position: relative;
+      width: 600px;
+      height: 600px;
+      background: #fff;
+      border-radius: 30px;
+      box-shadow: 0 8px 32px rgba(60,120,255,0.12);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .center-icon {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, #6ec1e4 60%, #4a90e2 100%);
+      border-radius: 50%;
+      width: 110px;
+      height: 110px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(60,120,255,0.18);
+      z-index: 2;
+    }
+    .center-icon svg {
+      width: 60px;
+      height: 60px;
+      fill: #fff;
+    }
+    .node {
+      position: absolute;
+      width: 160px;
+      min-height: 60px;
+      background: #eaf6ff;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(60,120,255,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #2a3a5e;
+      padding: 16px 10px;
+      transition: box-shadow 0.2s;
+      border: 2px solid #b3e0ff;
+    }
+    .node:hover {
+      box-shadow: 0 4px 16px rgba(60,120,255,0.18);
+      border-color: #4a90e2;
+    }
+    .line {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @media (max-width: 700px) {
+      .mindmap-container {
+        width: 95vw;
+        height: 95vw;
+        min-width: 320px;
+        min-height: 320px;
+      }
+      .line {
+        width: 95vw;
+        height: 95vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mindmap-container">
+    <div class="center-icon">
+      <!-- 사람 아이콘 SVG -->
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="20" r="12"/>
+        <ellipse cx="32" cy="48" rx="18" ry="12"/>
+      </svg>
+    </div>
+    <canvas class="line" width="600" height="600"></canvas>
+    <div class="node" id="node1" style="top:60px; left:50%; transform:translate(-50%,0);">이름<br><span style="font-weight:400; color:#4a90e2;">홍길동</span></div>
+    <div class="node" id="node2" style="top:160px; left:90px;">전공<br><span style="font-weight:400; color:#4a90e2;">컴퓨터공학</span></div>
+    <div class="node" id="node3" style="top:160px; right:90px;">관심분야<br><span style="font-weight:400; color:#4a90e2;">AI, Web</span></div>
+    <div class="node" id="node4" style="bottom:90px; left:120px;">취미<br><span style="font-weight:400; color:#4a90e2;">등산, 독서</span></div>
+    <div class="node" id="node5" style="bottom:90px; right:120px;">목표<br><span style="font-weight:400; color:#4a90e2;">스마트 개발자</span></div>
+  </div>
+  <script src="src/main.js"></script>
+  <script>
+    // 마인드맵 선 그리기 (Canvas)
+    window.addEventListener('DOMContentLoaded', () => {
+      const center = { x: 300, y: 300 };
+      const nodes = [
+        document.getElementById('node1'),
+        document.getElementById('node2'),
+        document.getElementById('node3'),
+        document.getElementById('node4'),
+        document.getElementById('node5'),
+      ];
+      const canvas = document.querySelector('.line');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#4a90e2';
+      ctx.lineWidth = 2.5;
+      nodes.forEach(node => {
+        const rect = node.getBoundingClientRect();
+        const parentRect = canvas.getBoundingClientRect();
+        // 노드 중심 좌표 계산
+        const nodeX = rect.left - parentRect.left + rect.width/2;
+        const nodeY = rect.top - parentRect.top + rect.height/2;
+        ctx.beginPath();
+        ctx.moveTo(center.x, center.y);
+        ctx.lineTo(nodeX, nodeY);
+        ctx.stroke();
+      });
+    });
+  </script>
+</body>
+</html>
