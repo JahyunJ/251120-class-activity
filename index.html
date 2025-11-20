@@ -1,144 +1,150 @@
 <!doctype html>
-<html lang="en">
-<!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>자기소개 마인드맵</title>
-  <link rel="stylesheet" href="src/style.css">
-  <style>
-    body {
-      background: #f7faff;
-      color: #222;
-      font-family: 'Segoe UI', 'Pretendard', Arial, sans-serif;
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .mindmap-container {
-      position: relative;
-      width: 600px;
-      height: 600px;
-      background: #fff;
-      border-radius: 30px;
-      box-shadow: 0 8px 32px rgba(60,120,255,0.12);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .center-icon {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      background: linear-gradient(135deg, #6ec1e4 60%, #4a90e2 100%);
-      border-radius: 50%;
-      width: 110px;
-      height: 110px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-shadow: 0 4px 16px rgba(60,120,255,0.18);
-      z-index: 2;
-    }
-    .center-icon svg {
-      width: 60px;
-      height: 60px;
-      fill: #fff;
-    }
-    .node {
-      position: absolute;
-      width: 160px;
-      min-height: 60px;
-      background: #eaf6ff;
-      border-radius: 16px;
-      box-shadow: 0 2px 8px rgba(60,120,255,0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: #2a3a5e;
-      padding: 16px 10px;
-      transition: box-shadow 0.2s;
-      border: 2px solid #b3e0ff;
-    }
-    .node:hover {
-      box-shadow: 0 4px 16px rgba(60,120,255,0.18);
-      border-color: #4a90e2;
-    }
-    .line {
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      left: 0;
-      top: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
-    @media (max-width: 700px) {
-      .mindmap-container {
-        width: 95vw;
-        height: 95vw;
-        min-width: 320px;
-        min-height: 320px;
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>자기소개 Mindmap</title>
+    <link rel="stylesheet" href="src/style.css">
+    <style>
+      body {
+        background: #f7f9fc;
+        color: #222;
+        font-family: 'Segoe UI', 'Pretendard', Arial, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
       }
-      .line {
-        width: 95vw;
-        height: 95vw;
+      .container {
+        display: flex;
+        gap: 48px;
+        background: #fff;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        border-radius: 24px;
+        padding: 48px 64px;
+        align-items: center;
       }
-    }
-  </style>
-</head>
-<body>
-  <div class="mindmap-container">
-    <div class="center-icon">
-      <!-- 사람 아이콘 SVG -->
-      <svg viewBox="0 0 64 64">
-        <circle cx="32" cy="20" r="12"/>
-        <ellipse cx="32" cy="48" rx="18" ry="12"/>
-      </svg>
+      .mindmap {
+        position: relative;
+        width: 420px;
+        height: 420px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .icon-center {
+        width: 96px;
+        height: 96px;
+        background: linear-gradient(135deg, #4f8cff 60%, #7ee8fa 100%);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 2px 12px rgba(79,140,255,0.15);
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+      }
+      .icon-center svg {
+        width: 56px;
+        height: 56px;
+        fill: #fff;
+      }
+      .mindmap-node {
+        position: absolute;
+        width: 140px;
+        min-height: 56px;
+        background: #eaf4ff;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: #2a4d7a;
+        padding: 16px 12px;
+        text-align: center;
+        border: 2px solid #b3d6ff;
+      }
+      /* Mindmap node positions */
+      .node-1 { top: 10%; left: 50%; transform: translate(-50%, -50%); }
+      .node-2 { top: 50%; left: 90%; transform: translate(-50%, -50%); }
+      .node-3 { top: 90%; left: 50%; transform: translate(-50%, -50%); }
+      .node-4 { top: 50%; left: 10%; transform: translate(-50%, -50%); }
+      .node-5 { top: 20%; left: 80%; transform: translate(-50%, -50%); }
+      .node-6 { top: 80%; left: 20%; transform: translate(-50%, -50%); }
+      /* Mindmap lines */
+      .mindmap svg {
+        position: absolute;
+        left: 0; top: 0;
+        width: 100%; height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .contact-section {
+        min-width: 220px;
+        background: #f5faff;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+        padding: 32px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        font-size: 1.08rem;
+        color: #2a4d7a;
+        border: 2px solid #b3d6ff;
+      }
+      .contact-section h2 {
+        font-size: 1.2rem;
+        margin: 0 0 12px 0;
+        color: #4f8cff;
+        font-weight: 700;
+      }
+      .contact-section a {
+        color: #4f8cff;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .contact-section a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="mindmap">
+        <div class="icon-center">
+          <!-- 사람 아이콘 (SVG) -->
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="20" r="14"/><ellipse cx="32" cy="50" rx="20" ry="12"/></svg>
+        </div>
+        <div class="mindmap-node node-1">이름<br><span style="font-weight:400;">홍길동</span></div>
+        <div class="mindmap-node node-2">전공<br><span style="font-weight:400;">컴퓨터공학</span></div>
+        <div class="mindmap-node node-3">취미<br><span style="font-weight:400;">등산, 독서</span></div>
+        <div class="mindmap-node node-4">성격<br><span style="font-weight:400;">논리적, 긍정적</span></div>
+        <div class="mindmap-node node-5">목표<br><span style="font-weight:400;">AI 전문가</span></div>
+        <div class="mindmap-node node-6">특기<br><span style="font-weight:400;">프로그래밍, 발표</span></div>
+        <!-- Mindmap 연결선 (SVG) -->
+        <svg>
+          <line x1="210" y1="210" x2="210" y2="50" stroke="#b3d6ff" stroke-width="3"/>
+          <line x1="210" y1="210" x2="370" y2="210" stroke="#b3d6ff" stroke-width="3"/>
+          <line x1="210" y1="210" x2="210" y2="370" stroke="#b3d6ff" stroke-width="3"/>
+          <line x1="210" y1="210" x2="50" y2="210" stroke="#b3d6ff" stroke-width="3"/>
+          <line x1="210" y1="210" x2="330" y2="90" stroke="#b3d6ff" stroke-width="3"/>
+          <line x1="210" y1="210" x2="90" y2="330" stroke="#b3d6ff" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="contact-section">
+        <h2>연락처</h2>
+        <div>이메일: <a href="mailto:honggildong@email.com">honggildong@email.com</a></div>
+        <div>전화: <a href="tel:010-1234-5678">010-1234-5678</a></div>
+        <div>GitHub: <a href="https://github.com/honggildong" target="_blank">honggildong</a></div>
+      </div>
     </div>
-    <canvas class="line" width="600" height="600"></canvas>
-    <div class="node" id="node1" style="top:60px; left:50%; transform:translate(-50%,0);">이름<br><span style="font-weight:400; color:#4a90e2;">홍길동</span></div>
-    <div class="node" id="node2" style="top:160px; left:90px;">전공<br><span style="font-weight:400; color:#4a90e2;">컴퓨터공학</span></div>
-    <div class="node" id="node3" style="top:160px; right:90px;">관심분야<br><span style="font-weight:400; color:#4a90e2;">AI, Web</span></div>
-    <div class="node" id="node4" style="bottom:90px; left:120px;">취미<br><span style="font-weight:400; color:#4a90e2;">등산, 독서</span></div>
-    <div class="node" id="node5" style="bottom:90px; right:120px;">목표<br><span style="font-weight:400; color:#4a90e2;">스마트 개발자</span></div>
-  </div>
-  <script src="src/main.js"></script>
-  <script>
-    // 마인드맵 선 그리기 (Canvas)
-    window.addEventListener('DOMContentLoaded', () => {
-      const center = { x: 300, y: 300 };
-      const nodes = [
-        document.getElementById('node1'),
-        document.getElementById('node2'),
-        document.getElementById('node3'),
-        document.getElementById('node4'),
-        document.getElementById('node5'),
-      ];
-      const canvas = document.querySelector('.line');
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = '#4a90e2';
-      ctx.lineWidth = 2.5;
-      nodes.forEach(node => {
-        const rect = node.getBoundingClientRect();
-        const parentRect = canvas.getBoundingClientRect();
-        // 노드 중심 좌표 계산
-        const nodeX = rect.left - parentRect.left + rect.width/2;
-        const nodeY = rect.top - parentRect.top + rect.height/2;
-        ctx.beginPath();
-        ctx.moveTo(center.x, center.y);
-        ctx.lineTo(nodeX, nodeY);
-        ctx.stroke();
-      });
-    });
-  </script>
-</body>
+  </body>
 </html>
